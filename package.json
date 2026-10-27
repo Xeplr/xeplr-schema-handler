@@ -1,6 +1,6 @@
 {
   "name": "@xeplr/schema-handler",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Field-schema primitive: define, validate, infer, map, and template values across schemas",
   "main": "index.js",
   "scripts": {
