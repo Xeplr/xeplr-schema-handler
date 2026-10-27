@@ -3,6 +3,9 @@
   "version": "1.0.7",
   "description": "Field-schema primitive: define, validate, infer, map, and template values across schemas",
   "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
   "files": [
     "index.js",
     "lib/"

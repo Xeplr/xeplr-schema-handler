@@ -54,6 +54,9 @@ try {
 | `resolveMapping` | `(mapping, source) → object` | `{ target: 'dotted.path' }` → `{ target: value }`. Missing paths give `undefined`. |
 | `interpolate` | `(template, context) → string` | Replaces `{path}` with `getPath(context, path)`. |
 | `interpolateAll` | `(value, context) → any` | `interpolate` on every string inside objects and arrays; other values returned as-is. |
+| `resolve` | `(template, context) → any` | A template that is exactly one `{path}` gives the value **with its type** (a list stays a list, a number a number; `null` when missing). Anything with text around it is `interpolate`'s text. |
+| `resolveAll` | `(value, context) → any` | `resolve` through objects and arrays. What a workflow step hands the next one. |
+| `formatDate` | `(value, 'FORMAT[:ZONE]') → string` | The `date` pipe on its own. |
 
 Note that `schemaFromObject` / `mergeSchemas` / `schemasEqual` work on a **keyed** schema (`{ key: { type } }`), not the field array `applySchema` takes. They exist for "learn missing fields" and "dynamic" output schemas.
 
@@ -168,6 +171,20 @@ interpolateAll({ subject: 'Hi {name}', n: 3, list: ['{name}', true] }, { name: '
 
 Paths are split on `.` only, so array items are `items.0`, not `items[0]`.
 
+### Formatting a date: `{path|date:FORMAT}`
+
+```js
+interpolate('Recon-{trigger.window.from|date:YYYY-MM:Asia/Kolkata}.xlsx', ctx)  // 'Recon-2026-09.xlsx'
+interpolate('{params.month|date:MMM YYYY}', { params: { month: '2026-09-01' } })   // 'Sep 2026'
+```
+
+- **Tokens:** `YYYY` `YY` `MMMM` (September) `MMM` (Sep) `MM` `M` `DD` `D` `HH` `mm` `ss`. Text in `[brackets]` is written as it is. No format means `YYYY-MM-DD`.
+- **A date-only value** (`2026-09-01`) is that calendar day, wherever the server is.
+- **An instant** (`2026-08-31T18:30:00Z`) is written in the zone named last (`:Asia/Kolkata`, `:UTC`), or else in the server's own time zone. Why: a job's period is stored in UTC, and September in India begins at 18:30 UTC on 31 August, which is August if written in UTC.
+- **Refused, naming the problem** (`code: 'TEMPLATE_INVALID'`): a value that is not a date, a zone that is not one, a pipe that does not exist (`{x|dat}`). A typo must not quietly write an empty file name.
+- **Nothing to format is nothing:** a missing value renders `''`, as any missing path does.
+- Braces that are not a path and a pipe (a JSON fragment) behave as before.
+
 ## CommonJS / ESM
 
 The package is CommonJS (`main: index.js`, no `exports` map).
@@ -198,7 +215,7 @@ const { applySchema, ValidationError } = schemaHandler
 
 ## Tests
 
-This package has no test suite and no `test` script (CI reports "No test script — nothing verified."). It is exercised through its consumers, e.g. `@xeplr/factory`'s `npm test`.
+`npm test`: `test/templating.test.js` (interpolation, typed `resolve`, the `date` pipe across zones). The rest is exercised through its consumers, e.g. `@xeplr/factory`'s `npm test`.
 
 ## License
 

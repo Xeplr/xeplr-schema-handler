@@ -29,5 +29,9 @@ module.exports = {
 
   // Templating ({name} interpolation)
   interpolate: templating.interpolate,
-  interpolateAll: templating.interpolateAll
+  interpolateAll: templating.interpolateAll,
+  // ...keeping a single binding's type (a list stays a list)
+  resolve: templating.resolve,
+  resolveAll: templating.resolveAll,
+  formatDate: templating.formatDate
 };
