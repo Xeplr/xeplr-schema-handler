@@ -15,7 +15,7 @@ does no form layout (`group`, `showWhen` are ignored here on purpose).
 - `lib/templating.js` — `interpolate()`/`interpolateAll()` (always text), `resolve()`/`resolveAll()` (a lone `{binding}` keeps its type), `formatDate()`, `PIPES`; private `lookup()`, `partsOf()`, `zoneFormat()`
 
 ## Flow
-- Validate: caller → `applySchema()` → per field: default / required / `check()` / `options` / nested `applyNestedObject()` / `checkConstraints()` → returns new object or throws one `ValidationError` with all problems.
+- Validate: caller → `applySchema()` → per field: default / required (`isBlank`: empty text, only spaces, `[]` count as missing) / `check()` / `options` / nested `applyNestedObject()` / `checkConstraints()` → returns new object or throws one `ValidationError` with all problems.
 - Template: `resolve('{steps.x.rows}', ctx)` → `lookup()` → `getPath()` → pipes from `PIPES` (`date` → `formatDate()` → `partsOf()`).
 
 ## To change X, edit Y
