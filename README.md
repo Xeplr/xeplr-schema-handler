@@ -68,7 +68,7 @@ Note that `schemaFromObject` / `mergeSchemas` / `schemasEqual` work on a **keyed
 |---|---|---|
 | `name` | required | The key in `values`. A field without a `name` is skipped. |
 | `type` | optional | One of `TYPES`. An unknown type, or none, accepts any value. |
-| `required` | optional | Missing (`undefined` or `null`) with no `default` is an error. |
+| `required` | optional | Missing (`undefined` or `null`) with no `default` is an error — and so is a value given as nothing: empty text, text of only spaces, or an empty list (1.1; before, `""` passed). `0` and `false` are values. |
 | `default` | optional | Used when the value is missing. Not type-checked or validated. Wins over `required`. |
 | `options` | optional | `[value, …]` or `[{ value, label }, …]`. The value must be one of them (strict `===`). |
 | `validation` | optional | Per-type constraints, below. |
