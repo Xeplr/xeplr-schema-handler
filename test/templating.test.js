@@ -77,3 +77,13 @@ test('braces that are not a binding behave as before', function() {
   assert.equal(t.interpolate('{"a": 1 | 2}', ctx), '');
   assert.equal(t.interpolate('a | b', ctx), 'a | b');
 });
+
+test('a list item is .0 or [0] — the second as conditions write it', function() {
+  assert.equal(t.resolve('{steps.fetch.output.rows.1.id}', ctx), 2);
+  assert.equal(t.resolve('{steps.fetch.output.rows[1].id}', ctx), 2);
+  assert.deepEqual(t.resolve('{steps.fetch.output.rows[0]}', ctx), { id: 1 });
+  assert.equal(t.interpolate('id {steps.fetch.output.rows[0].id}!', ctx), 'id 1!');
+  assert.equal(t.resolve('{steps.fetch.output.rows[5].id}', ctx), null, 'an item that is not there is nothing');
+  assert.deepEqual(t.resolveMapping({ first: 'steps.fetch.output.rows[0].id' }, ctx), { first: 1 });
+  assert.equal(t.resolve('{d.list[0]|date:MMM YYYY}', { d: { list: ['2026-03-05'] } }), 'Mar 2026', 'pipes work after [0]');
+});

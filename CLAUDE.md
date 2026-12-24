@@ -34,6 +34,7 @@ does no form layout (`group`, `showWhen` are ignored here on purpose).
 - Template errors carry `code: 'TEMPLATE_INVALID'`, `status: 400`; an unknown pipe on a valid path throws (a typo must not write an empty name), but non-path text in braces is looked up whole and renders empty.
 - `date:HH:mm` is a time — the tail after the last `:` is a zone only if it has `/` or is `UTC`.
 - Date-only strings (`YYYY-MM-DD`) are that calendar day in any zone; instants without a zone use the SERVER's zone.
+- A list item is `.0` or `[0]` (`getPath()` turns `[n]` into `.n`; `PATH` allows it before pipes) — the formula language reads both too; keep the two in step.
 - `{{`/`}}` are literal braces.
 - Must stay browser-safe (no Node APIs) — UI packages import it.
 
