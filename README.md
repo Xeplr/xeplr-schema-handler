@@ -169,7 +169,7 @@ interpolateAll({ subject: 'Hi {name}', n: 3, list: ['{name}', true] }, { name: '
 | `{{` / `}}` | a literal `{` / `}` |
 | `template` is `null` / `undefined` | `''` |
 
-Paths are split on `.` only, so array items are `items.0`, not `items[0]`.
+A list item is `items.0` or `items[0]`, the same thing. The second is how a condition (the formula language) writes it, so a reference copied from one box works in the other. `getPath()` and `resolveMapping()` read both too.
 
 ### Formatting a date: `{path|date:FORMAT}`
 
